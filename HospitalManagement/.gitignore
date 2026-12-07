@@ -31,3 +31,7 @@ build/
 
 ### VS Code ###
 .vscode/
+
+# Unnecessary Node.js files
+package.json
+package-lock.json
