@@ -1,0 +1,61 @@
+.navbar{
+
+height:60px;
+
+background:#2563eb;
+
+color:white;
+
+display:flex;
+
+justify-content:space-between;
+
+align-items:center;
+
+padding:0 30px;
+
+}
+
+
+.navbar h2{
+
+font-size:22px;
+
+}
+
+
+
+.nav-right{
+
+display:flex;
+
+align-items:center;
+
+gap:20px;
+
+}
+
+
+
+.nav-right button{
+
+background:white;
+
+color:#2563eb;
+
+border:none;
+
+padding:8px 15px;
+
+border-radius:5px;
+
+font-weight:bold;
+
+}
+
+
+.nav-right button:hover{
+
+background:#eee;
+
+}

@@ -1,11 +1,34 @@
+# Dependencies
 node_modules/
+
+# Build output
 target/
 dist/
+dist-ssr/
+
+# Environment and secrets
 .env
 .env.*
 !.env.example
+
+# Logs
+logs/
 *.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Editor files
 .vscode/
 .idea/
+*.local
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS files
 .DS_Store
 Thumbs.db
