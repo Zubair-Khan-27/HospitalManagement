@@ -1,0 +1,32 @@
+.auth-container{
+
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+
+}
+
+
+
+.auth-card input,
+.auth-card select{
+
+
+width:100%;
+
+
+}
+
+
+
+.auth-card button{
+
+cursor:pointer;
+
+}

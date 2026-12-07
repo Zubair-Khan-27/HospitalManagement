@@ -1,0 +1,106 @@
+
+.navbar {
+    height: 75px;
+    background: linear-gradient(120deg, #172554, #1e40af, #2563eb);
+    color: white;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 40px;
+    box-sizing: border-box;
+
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.18);
+}
+
+/* Navbar Heading */
+.navbar h2 {
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    margin: 0;
+    color: #ffffff;
+}
+
+/* Right Side */
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+/* User Name */
+.user-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+
+    padding: 11px 20px;
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.13);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+
+    letter-spacing: 0.3px;
+}
+
+/* Logout Button */
+.nav-right button {
+    background: #ffffff;
+    color: #1e40af;
+
+    border: none;
+    padding: 11px 24px;
+
+    border-radius: 9px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* Button Hover */
+.nav-right button:hover {
+    background: #dbeafe;
+    color: #1e3a8a;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.18);
+}
+
+/* Button Click */
+.nav-right button:active {
+    transform: scale(0.96);
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+    .navbar {
+        height: 65px;
+        padding: 0 15px;
+    }
+
+    .navbar h2 {
+        font-size: 18px;
+    }
+
+    .nav-right {
+        gap: 10px;
+    }
+
+    .user-name {
+        font-size: 12px;
+        padding: 8px 10px;
+    }
+
+    .nav-right button {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+}

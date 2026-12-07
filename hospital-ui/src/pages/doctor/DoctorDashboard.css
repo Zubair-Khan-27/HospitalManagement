@@ -1,0 +1,181 @@
+
+/* =====================================
+   DOCTOR DASHBOARD - PREMIUM UI
+===================================== */
+
+.layout {
+    display: flex;
+    width: 100%;
+    min-height: calc(100vh - 65px);
+    background: #f3f6fc;
+}
+
+/* MAIN DASHBOARD */
+
+.doctor-dashboard {
+    flex: 1;
+    min-width: 0;
+    width: 100%;
+    min-height: calc(100vh - 65px);
+
+    padding: 40px;
+
+    background:
+        radial-gradient(circle at top right, #e2edff, transparent 35%),
+        #f4f7fc;
+}
+
+/* DASHBOARD HEADING */
+
+.doctor-dashboard h1 {
+    color: #172b4d;
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.8px;
+    margin-bottom: 12px;
+}
+
+.doctor-dashboard h2 {
+    color: #243b64;
+    font-size: 25px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+/* =====================================
+   DOCTOR CARD
+===================================== */
+
+.doctor-card {
+    width: 100%;
+    min-height: 250px;
+
+    padding: 35px;
+    margin-top: 25px;
+
+    position: relative;
+    overflow: hidden;
+
+    background: #ffffff;
+
+    border: 1px solid #e7edf6;
+    border-radius: 22px;
+
+    box-shadow:
+        0 8px 25px rgba(30, 50, 90, 0.06);
+
+    transition: all 0.35s ease;
+}
+
+/* DECORATIVE CIRCLE */
+
+.doctor-card::before {
+    content: "";
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    top: -65px;
+    right: -45px;
+
+    background: #edf3ff;
+    border-radius: 50%;
+
+    transition: 0.4s ease;
+}
+
+/* CARD HOVER */
+
+.doctor-card:hover {
+    transform: translateY(-6px);
+
+    border-color: #cbdcff;
+
+    box-shadow:
+        0 18px 40px rgba(37, 99, 235, 0.12);
+}
+
+.doctor-card:hover::before {
+    transform: scale(1.4);
+}
+
+/* CARD CONTENT */
+
+.doctor-card h2 {
+    position: relative;
+    z-index: 1;
+    color: #1e40af;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.doctor-card p {
+    position: relative;
+    z-index: 1;
+    color: #7c8ba3;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* CARD BUTTONS */
+
+.doctor-card button {
+    position: relative;
+    z-index: 1;
+
+    padding: 13px 25px;
+
+    background: linear-gradient(135deg, #3978e8, #2456c7);
+    color: white;
+
+    border: none;
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.doctor-card button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+}
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 768px) {
+
+    .doctor-dashboard {
+        padding: 25px 18px;
+    }
+
+    .doctor-dashboard h1 {
+        font-size: 27px;
+    }
+
+    .doctor-card {
+        padding: 25px;
+        min-height: 210px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .doctor-dashboard {
+        padding: 18px 14px;
+    }
+
+    .doctor-card {
+        padding: 22px;
+        border-radius: 16px;
+    }
+
+    .doctor-dashboard h1 {
+        font-size: 24px;
+    }
+}

@@ -1,0 +1,63 @@
+.layout{
+    display:flex;
+}
+
+.doctor-container{
+    flex:1;
+    padding:30px;
+    background:#f4f6f9;
+    min-height:100vh;
+}
+
+.doctor-container h1{
+    margin-bottom:20px;
+}
+
+.doctor-form{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:15px;
+    background:white;
+    padding:20px;
+    border-radius:10px;
+    margin-bottom:30px;
+}
+
+.doctor-form input,
+.doctor-form select{
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+.doctor-form button{
+    grid-column:span 2;
+    padding:12px;
+    background:#1976d2;
+    color:white;
+    border:none;
+    cursor:pointer;
+    border-radius:5px;
+}
+
+.doctor-form button:hover{
+    background:#0d47a1;
+}
+
+table{
+    width:100%;
+    background:white;
+    border-collapse:collapse;
+}
+
+table th,
+table td{
+    padding:12px;
+    border:1px solid #ddd;
+    text-align:center;
+}
+
+table th{
+    background:#1976d2;
+    color:white;
+}
