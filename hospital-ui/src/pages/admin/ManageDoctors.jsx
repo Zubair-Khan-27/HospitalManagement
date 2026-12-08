@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import API from "../../api/axiosConfig";
 import Navbar from "../../components/Navbar";
@@ -21,21 +22,13 @@ function ManageDoctors() {
 
     const [editingId, setEditingId] = useState(null);
 
-    // =========================
     // LOAD ALL DOCTORS
-    // =========================
     const loadDoctors = async () => {
-
         try {
-
             const response = await API.get("/doctors");
-
             setDoctors(response.data);
-
         } catch (error) {
-
             console.log(error);
-
             alert("Unable to load doctors");
         }
     };
@@ -44,42 +37,26 @@ function ManageDoctors() {
         loadDoctors();
     }, []);
 
-    // =========================
     // HANDLE INPUT CHANGE
-    // =========================
     const handleChange = (e) => {
-
         const { name, value, type, checked } = e.target;
 
         setForm({
             ...form,
-            [name]: type === "checkbox"
-                ? checked
-                : value
+            [name]: type === "checkbox" ? checked : value
         });
     };
 
-    // =========================
     // ADD / UPDATE DOCTOR
-    // =========================
     const handleSubmit = async (e) => {
-
         e.preventDefault();
 
         try {
-
             if (editingId) {
-
-                // UPDATE
-                await API.put( `/doctors/${editingId}`,form);
-
+                await API.put(`/doctors/${editingId}`, form);
                 alert("Doctor updated successfully");
-
             } else {
-
-                // ADD
-                await API.post("/doctors", form );
-
+                await API.post("/doctors", form);
                 alert("Doctor added successfully");
             }
 
@@ -87,18 +64,13 @@ function ManageDoctors() {
             loadDoctors();
 
         } catch (error) {
-
             console.log(error);
-
-            alert( error.response?.data?.message || "Operation failed" );
+            alert(error.response?.data?.message || "Operation failed");
         }
     };
 
-    // =========================
     // EDIT DOCTOR
-    // =========================
     const editDoctor = (doctor) => {
-
         setEditingId(doctor.doctorId);
 
         setForm({
@@ -113,11 +85,8 @@ function ManageDoctors() {
         });
     };
 
-    // =========================
     // DELETE DOCTOR
-    // =========================
     const deleteDoctor = async (id) => {
-
         const confirmDelete = window.confirm("Delete this doctor?");
 
         if (!confirmDelete) {
@@ -125,26 +94,18 @@ function ManageDoctors() {
         }
 
         try {
-
-            await API.delete( `/doctors/${id}` );
-
+            await API.delete(`/doctors/${id}`);
             alert("Doctor deleted successfully");
-
             loadDoctors();
 
         } catch (error) {
-
             console.log(error);
-
             alert("Unable to delete doctor");
         }
     };
 
-    // =========================
     // RESET FORM
-    // =========================
     const resetForm = () => {
-
         setEditingId(null);
 
         setForm({
@@ -164,23 +125,18 @@ function ManageDoctors() {
             <Navbar />
 
             <div className="layout">
-
                 <Sidebar />
 
                 <main className="content">
 
                     <h1>Manage Doctors</h1>
 
-                    {/* =========================
-                        DOCTOR FORM
-                    ========================= */}
+                    {/* DOCTOR FORM */}
 
                     <form
                         className="form-box"
                         onSubmit={handleSubmit}
                     >
-
-                        {/* USERNAME */}
 
                         <input
                             type="text"
@@ -191,9 +147,6 @@ function ManageDoctors() {
                             required
                         />
 
-
-                        {/* DOCTOR NAME */}
-
                         <input
                             type="text"
                             name="name"
@@ -202,9 +155,6 @@ function ManageDoctors() {
                             onChange={handleChange}
                             required
                         />
-
-
-                        {/* AGE */}
 
                         <input
                             type="number"
@@ -216,34 +166,17 @@ function ManageDoctors() {
                             max="100"
                         />
 
-
-                        {/* GENDER */}
-
                         <select
                             name="gender"
                             value={form.gender}
                             onChange={handleChange}
                             required
                         >
-
-                            <option value="">
-                                Select Gender
-                            </option>
-
-                            <option value="MALE">
-                                Male
-                            </option>
-
-                            <option value="FEMALE">
-                                Female
-                            </option>
-
-                            <option value="OTHER">
-                                Other
-                            </option>
-
+                            <option value="">Select Gender</option>
+                            <option value="MALE">Male</option>
+                            <option value="FEMALE">Female</option>
+                            <option value="OTHER">Other</option>
                         </select>
-
 
                         {/* DEPARTMENT */}
 
@@ -253,39 +186,16 @@ function ManageDoctors() {
                             onChange={handleChange}
                             required
                         >
-
-                            <option value="">
-                                Select Department
+                            <option value="">Select Department</option>
+                            <option value="CARDIOLOGY">Cardiology</option>
+                            <option value="NEUROLOGY">Neurology</option>
+                            <option value="ORTHOPEDICS">Orthopedics</option>
+                            <option value="DERMATOLOGY">Dermatology</option>
+                            <option value="PEDIATRICS">Pediatrics</option>
+                            <option value="GENERAL_PHYSICIAN">
+                                General Physician
                             </option>
-
-                            <option value="CARDIOLOGY">
-                                Cardiology
-                            </option>
-
-                            <option value="NEUROLOGY">
-                                Neurology
-                            </option>
-
-                            <option value="ORTHOPEDICS">
-                                Orthopedics
-                            </option>
-
-                            <option value="DERMATOLOGY">
-                                Dermatology
-                            </option>
-
-                            <option value="PEDIATRICS">
-                                Pediatrics
-                            </option>
-
-                            <option value="GENERAL_MEDICINE">
-                                General Medicine
-                            </option>
-
                         </select>
-
-
-                        {/* SPECIALIZATION */}
 
                         <input
                             type="text"
@@ -296,193 +206,98 @@ function ManageDoctors() {
                             required
                         />
 
-
-                        {/* CITY */}
-
                         <select
                             name="city"
                             value={form.city}
                             onChange={handleChange}
                             required
                         >
-
-                            <option value="">
-                                Select City
-                            </option>
-
-                            <option value="NAGPUR">
-                                Nagpur
-                            </option>
-
-                            <option value="PUNE">
-                                Pune
-                            </option>
-
-                            <option value="MUMBAI">
-                                Mumbai
-                            </option>
-
-                            <option value="HYDERABAD">
-                                Hyderabad
-                            </option>
-
-                            <option value="BANGALORE">
-                                Bangalore
-                            </option>
-
-                            <option value="DELHI">
-                                Delhi
-                            </option>
-
+                            <option value="">Select City</option>
+                            <option value="NAGPUR">Nagpur</option>
+                            <option value="PUNE">Pune</option>
+                            <option value="MUMBAI">Mumbai</option>
+                            <option value="HYDERABAD">Hyderabad</option>
+                            <option value="BANGALORE">Bangalore</option>
+                            <option value="DELHI">Delhi</option>
                         </select>
 
-
-                        {/* ACTIVE */}
-
                         <label>
-
                             <input
                                 type="checkbox"
                                 name="active"
                                 checked={form.active}
                                 onChange={handleChange}
                             />
-
                             Active
-
                         </label>
 
-
-                        {/* SUBMIT BUTTON */}
-
                         <button type="submit">
-
-                            {editingId
-                                ? "Update Doctor"
-                                : "Add Doctor"}
-
+                            {editingId ? "Update Doctor" : "Add Doctor"}
                         </button>
 
-
-                        {/* CANCEL BUTTON */}
-
                         {editingId && (
-
                             <button
                                 type="button"
                                 onClick={resetForm}
                             >
                                 Cancel
                             </button>
-
                         )}
 
                     </form>
 
-
-                    {/* =========================
-                        ALL DOCTORS
-                    ========================= */}
+                    {/* ALL DOCTORS */}
 
                     <h2>All Doctors</h2>
 
                     <table>
-
                         <thead>
-
                             <tr>
-
                                 <th>ID</th>
-
                                 <th>Name</th>
-
                                 <th>Username</th>
-
                                 <th>Gender</th>
-
                                 <th>Department</th>
-
                                 <th>Specialization</th>
-
                                 <th>City</th>
-
                                 <th>Active</th>
-
                                 <th>Action</th>
-
                             </tr>
-
                         </thead>
 
-
                         <tbody>
-
                             {doctors.map((doctor) => (
-
-                                <tr
-                                    key={doctor.doctorId}
-                                >
-
-                                    <td>
-                                        {doctor.doctorId}
-                                    </td>
-
-                                    <td>
-                                        {doctor.name}
-                                    </td>
+                                <tr key={doctor.doctorId}>
+                                    <td>{doctor.doctorId}</td>
+                                    <td>{doctor.name}</td>
+                                    <td>{doctor.username}</td>
+                                    <td>{doctor.gender}</td>
+                                    <td>{doctor.department}</td>
+                                    <td>{doctor.specialization}</td>
+                                    <td>{doctor.city}</td>
+                                    <td>{doctor.active ? "Yes" : "No"}</td>
 
                                     <td>
-                                        {doctor.username}
-                                    </td>
-
-                                    <td>
-                                        {doctor.gender}
-                                    </td>
-
-                                    <td>
-                                        {doctor.department}
-                                    </td>
-
-                                    <td>
-                                        {doctor.specialization}
-                                    </td>
-
-                                    <td>
-                                        {doctor.city}
-                                    </td>
-
-                                    <td>
-                                        {doctor.active
-                                            ? "Yes"
-                                            : "No"}
-                                    </td>
-
-                                    <td>
-
                                         <button
                                             type="button"
-                                            onClick={() =>
-                                                editDoctor(doctor)
-                                            }
+                                            onClick={() => editDoctor(doctor)}
                                         >
                                             Edit
                                         </button>
 
-
-                                        <button type="button"onClick={() =>deleteDoctor(doctor.doctorId)}> Delete </button>
-
+                                        <button
+                                            type="button"
+                                            onClick={() => deleteDoctor(doctor.doctorId)}
+                                        >
+                                            Delete
+                                        </button>
                                     </td>
-
                                 </tr>
-
                             ))}
-
                         </tbody>
-
                     </table>
 
                 </main>
-
             </div>
         </>
     );
